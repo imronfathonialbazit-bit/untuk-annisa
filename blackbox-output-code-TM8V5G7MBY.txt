@@ -1,0 +1,260 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Invitation</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            background: linear-gradient(135deg, #ff9a9e, #fecfef, #fecfef), url('URL_GAMBAR'); /* Ganti URL_GAMBAR dengan URL gambar latar belakang */
+            background-size: cover;
+            background-position: center;
+            color: #d63384;
+            padding: 50px;
+            overflow: hidden;
+            position: relative;
+            transition: background 0.5s ease;
+        }
+        body.sad {
+            background: linear-gradient(135deg, #666, #999, #ccc), url('URL_GAMBAR_SAD'); /* Opsional: gambar berbeda untuk efek sad */
+            color: #fff;
+        }
+        body.happy {
+            background: linear-gradient(135deg, #ff69b4, #ff1493, #ffb6c1), url('URL_GAMBAR_HAPPY'); /* Opsional: gambar berbeda untuk efek happy */
+        }
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text fill="%23ff69b4" font-size="20" y="50%">❤️</text></svg>') repeat;
+            opacity: 0.1;
+            z-index: -1;
+            transition: opacity 0.5s ease;
+        }
+        body.sad::before {
+            opacity: 0.05;
+        }
+        body.happy::before {
+            opacity: 0.3;
+        }
+        h1 {
+            font-size: 3em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: pulse 2s infinite;
+            transition: all 0.5s ease;
+        }
+        body.sad h1 {
+            animation: none;
+            transform: scale(0.9);
+            color: #ccc;
+        }
+        body.happy h1 {
+            animation: bounce 1s ease;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        @keyframes bounce {
+            0%,20%,50%,80%,100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        .buttons {
+            margin-top: 50px;
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 1.5em;
+            margin: 20px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        #yes {
+            background: linear-gradient(45deg, #ff69b4, #ff1493);
+            color: white;
+            transform: scale(1);
+            transition: transform 0.5s ease;
+        }
+        #no {
+            background: linear-gradient(45deg, #ccc, #999);
+            color: #666;
+        }
+        #no:hover {
+            background: linear-gradient(45deg, #aaa, #777);
+        }
+        #message {
+            margin-top: 30px;
+            font-size: 1.5em;
+            display: none;
+            animation: fadeIn 1s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .effect {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 5em;
+            display: none;
+            animation: appear 0.5s ease;
+        }
+        @keyframes appear {
+            from { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+            to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        }
+        .hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .heart {
+            position: absolute;
+            color: #ff69b4;
+            font-size: 2em;
+            animation: float 3s linear infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #ff69b4;
+            animation: confettiFall 2s linear infinite;
+        }
+        @keyframes confettiFall {
+            0% { transform: translateY(-100vh) rotate(0deg); }
+            100% { transform: translateY(100vh) rotate(360deg); }
+        }
+        .valentine-image {
+            margin-top: 20px;
+            width: 200px;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+    <!-- Musik autoplay -->
+    <audio id="bgMusic" autoplay loop>
+        <source src="URL_MUSIK" type="audio/mpeg"> <!-- Ganti URL_MUSIK dengan URL file audio MP3 -->
+        Browser Anda tidak mendukung audio.
+    </audio>
+
+    <div class="hearts" id="hearts"></div>
+    <div class="effect" id="sadEffect">😢</div>
+    <div class="effect" id="happyEffect">😍🎉</div>
+    <h1>Annisa, will you be my Valentine? 💖</h1> <!-- Diubah untuk personal -->
+    <!-- Gambar tambahan -->
+    <img src="URL_GAMBAR_TAMBAHAN" alt="Valentine Image" class="valentine-image"> <!-- Ganti URL_GAMBAR_TAMBAHAN dengan URL gambar lain -->
+    <div class="buttons">
+        <button id="yes">Yes</button>
+        <button id="no">No</button>
+    </div>
+    <div id="message">Annisa, I'm so happy you said yes! Let's make this Valentine's Day unforgettable! ❤️💕🎉</div> <!-- Pesan bahagia yang baru -->
+
+    <script>
+        let noClickCount = 0;
+        const yesButton = document.getElementById('yes');
+        const noButton = document.getElementById('no');
+        const message = document.getElementById('message');
+        const heartsContainer = document.getElementById('hearts');
+        const body = document.body;
+        const sadEffect = document.getElementById('sadEffect');
+        const happyEffect = document.getElementById('happyEffect');
+        const bgMusic = document.getElementById('bgMusic');
+
+        // Function to create floating hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 2 + 2) + 's';
+            heartsContainer.appendChild(heart);
+            setTimeout(() => {
+                heart.remove();
+            }, 3000);
+        }
+
+        // Create confetti
+        function createConfetti() {
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.background = `hsl(${Math.random() * 360}, 100%, 50%)`;
+                confetti.style.animationDelay = Math.random() * 2 + 's';
+                document.body.appendChild(confetti);
+                setTimeout(() => {
+                    confetti.remove();
+                }, 2000);
+            }
+        }
+
+        // Create hearts periodically
+        setInterval(createHeart, 500);
+
+        noButton.addEventListener('click', function() {
+            noClickCount++;
+            let alertMessage = '';
+            if (noClickCount === 1) {
+                alertMessage = 'Are you sure?';
+            } else if (noClickCount === 2) {
+                alertMessage = 'You will regret it!';
+            } else {
+                alertMessage = 'Last chance! Say yes!';
+            }
+            alert(alertMessage);
+            // Make Yes button bigger
+            const scale = 1 + (noClickCount * 0.2);
+            yesButton.style.transform = `scale(${scale})`;
+            // Sad effect
+            body.classList.add('sad');
+            sadEffect.style.display = 'block';
+            setTimeout(() => {
+                sadEffect.style.display = 'none';
+                body.classList.remove('sad');
+            }, 2000);
+        });
+
+        yesButton.addEventListener('click', function() {
+            message.style.display = 'block';
+            // Hide buttons after yes
+            document.querySelector('.buttons').style.display = 'none';
+            // Happy effect
+            body.classList.add('happy');
+            happyEffect.style.display = 'block';
+            createConfetti();
+            setTimeout(() => {
+                happyEffect.style.display = 'none';
+            }, 3000);
+            // More hearts on yes
+            for (let i = 0; i < 10; i++) {
+                setTimeout(createHeart, i * 100);
+            }
+            // Play music louder or something (opsional)
+            bgMusic.volume = 1;
+        });
+    </script>
+</body>
+</html>
